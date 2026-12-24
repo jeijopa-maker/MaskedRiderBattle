@@ -4,7 +4,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [main]
 
 permissions:
   contents: read
@@ -28,11 +28,18 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract project
+        run: |
+          unzip -q MaskedRiderBattleAndroid.zip -d extracted
+          ls extracted/MaskedRiderBattleAndroid
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          cd extracted/MaskedRiderBattleAndroid
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: MaskedRiderBattle-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: MaskedRiderBattle-APK
+          path: extracted/MaskedRiderBattleAndroid/app/build/outputs/apk/debug/app-debug.apk
